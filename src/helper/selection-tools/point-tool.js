@@ -1,4 +1,5 @@
 import {HANDLE_RATIO, snapDeltaToAngle} from '../math';
+import {maybeSnapPointToGrid} from '../grid-snapping';
 import {getActionBounds} from '../view';
 import {clearSelection, getSelectedLeafItems, getSelectedSegments} from '../selection';
 
@@ -132,6 +133,7 @@ class PointTool {
             } else {
                 seg.point = seg.point.add(delta);
             }
+            seg.point = maybeSnapPointToGrid(seg.point);
         }
     }
     onMouseUp () {

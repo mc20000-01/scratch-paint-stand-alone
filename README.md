@@ -2,6 +2,17 @@
 
 Modified version of scratch-paint for TurboWarp
 
+## Standalone paint + photo editor workflow
+
+This repository now includes a more app-like standalone playground:
+
+- **New / Open / Save** controls in the top header, so it feels like a dedicated paint + photo editor.
+- **Grid snapping add-ons** directly in the editor controls:
+  - `Snap: On/Off` toggles snapping.
+  - `Grid <size>` cycles grid step sizes (4, 8, 10, 16, 20, 32, 40).
+
+Grid snapping applies when moving selections, moving reshape points, and drawing lines.
+
 ## Building
 
 ```bash
@@ -14,6 +25,46 @@ npm run build
 Development playground runs on http://localhost:8078/playground/. Note that http://localhost:8078/ gives you the **built** playground, not the development playground.
 
 For more information, see https://docs.turbowarp.org/development/getting-started
+
+## Deploy as a webpage (GitHub Pages)
+
+This repo now includes a GitHub Pages workflow at:
+
+- `.github/workflows/deploy-pages.yml`
+
+### Option A: automatic deploy from GitHub Actions (recommended)
+
+1. Push this repository to GitHub.
+2. In **Settings → Pages**, set **Build and deployment** source to **GitHub Actions**.
+3. Push to `main` (or `master`) or manually run the workflow.
+4. The standalone paint app will be published from the generated `playground/` build.
+
+### Option B: manual deploy to `gh-pages` branch
+
+```bash
+npm ci
+npm run build:web
+npm run deploy
+```
+
+This publishes the `playground/` folder via the `gh-pages` package.
+
+### Custom domain (`paint.sdisk.us`)
+
+This repo is configured to write a `CNAME` file during `npm run build:web` with:
+
+```txt
+paint.sdisk.us
+```
+
+To finish domain setup:
+
+1. In your DNS provider for `sdisk.us`, add:
+   - `CNAME` record for host `paint` pointing to `<your-github-username>.github.io`
+2. In GitHub repo settings:
+   - **Settings → Pages → Custom domain**: set to `paint.sdisk.us`
+   - Enable **Enforce HTTPS** after DNS is verified
+3. Trigger a deployment (push or rerun workflow). The published artifact includes the `CNAME` file automatically.
 
 ## License
 

@@ -32,9 +32,11 @@ class Playground extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
+            'createNewImage',
             'downloadImage',
             'handleUpdateName',
             'handleUpdateImage',
+            'uploadImage',
             'onUploadImage'
         ]);
         // Append ?dir=rtl to URL to get RTL layout
@@ -51,6 +53,17 @@ class Playground extends React.Component {
             rtl: rtl,
         };
         this.reusableCanvas = document.createElement('canvas');
+    }
+    createNewImage () {
+        this.id += 1;
+        this.setState({
+            image: undefined,
+            imageId: this.id,
+            imageFormat: 'svg',
+            name: `untitled-${this.id}`,
+            rotationCenterX: undefined,
+            rotationCenterY: undefined
+        });
     }
     handleUpdateName (name) {
         this.setState({name});
@@ -169,14 +182,25 @@ class Playground extends React.Component {
     render () {
         return (
             <div className={styles.wrapper}>
+                <header className={styles.appHeader}>
+                    <div>
+                        <h1 className={styles.appTitle}>Standalone Paint + Photo Editor</h1>
+                        <p className={styles.appSubtitle}>
+                            Built from scratch-paint with file import/export and grid snapping controls.
+                        </p>
+                    </div>
+                    <div className={styles.headerActions}>
+                        <button className={styles.playgroundButton} onClick={this.createNewImage}>New</button>
+                        <button className={styles.playgroundButton} onClick={this.uploadImage}>Open</button>
+                        <button className={styles.playgroundButton} onClick={this.downloadImage}>Save</button>
+                    </div>
+                </header>
                 <PaintEditor
                     {...this.state}
                     onUpdateName={this.handleUpdateName}
                     onUpdateImage={this.handleUpdateImage}
                 />
-                <button className={styles.playgroundButton}  onClick={this.uploadImage}>Upload</button>
                 <input id={styles.fileInput} type="file" name="name" onChange={this.onUploadImage} />
-                <button className={styles.playgroundButton} onClick={this.downloadImage}>Download</button>
             </div>
         );
     }

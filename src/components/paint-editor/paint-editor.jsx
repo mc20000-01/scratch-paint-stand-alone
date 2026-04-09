@@ -53,6 +53,16 @@ const messages = defineMessages({
         defaultMessage: 'Convert to Vector',
         description: 'Label for button that converts the paint editor to vector mode',
         id: 'paint.paintEditor.vector'
+    },
+    gridSnap: {
+        defaultMessage: 'Snap',
+        description: 'Label for button that toggles snapping to grid',
+        id: 'paint.paintEditor.gridSnap'
+    },
+    gridSize: {
+        defaultMessage: 'Grid',
+        description: 'Label for button that cycles grid snapping size',
+        id: 'paint.paintEditor.gridSize'
     }
 });
 
@@ -306,6 +316,26 @@ const PaintEditorComponent = props => (
                         <ButtonGroup>
                             <Button
                                 className={styles.buttonGroupButton}
+                                onClick={props.onToggleGridSnap}
+                            >
+                                <span className={styles.buttonText}>
+                                    {props.intl.formatMessage(messages.gridSnap)}:
+                                    {' '}
+                                    {props.gridSnappingEnabled ? 'On' : 'Off'}
+                                </span>
+                            </Button>
+                            <Button
+                                className={styles.buttonGroupButton}
+                                onClick={props.onCycleGridSize}
+                            >
+                                <span className={styles.buttonText}>
+                                    {props.intl.formatMessage(messages.gridSize)} {props.gridSize}
+                                </span>
+                            </Button>
+                        </ButtonGroup>
+                        <ButtonGroup>
+                            <Button
+                                className={styles.buttonGroupButton}
                                 onClick={props.onChangeTheme}
                             >
                                 <img
@@ -329,6 +359,8 @@ PaintEditorComponent.propTypes = {
     canvas: PropTypes.instanceOf(Element),
     colorInfo: Loupe.propTypes.colorInfo,
     format: PropTypes.oneOf(Object.keys(Formats)),
+    gridSize: PropTypes.number.isRequired,
+    gridSnappingEnabled: PropTypes.bool.isRequired,
     image: PropTypes.oneOfType([
         PropTypes.string,
         PropTypes.instanceOf(HTMLImageElement)
@@ -339,6 +371,7 @@ PaintEditorComponent.propTypes = {
     isEyeDropping: PropTypes.bool,
     name: PropTypes.string,
     onChangeTheme: PropTypes.func.isRequired,
+    onCycleGridSize: PropTypes.func.isRequired,
     onManageFonts: PropTypes.func,
     onRedo: PropTypes.func.isRequired,
     onSwitchToBitmap: PropTypes.func.isRequired,
@@ -346,6 +379,7 @@ PaintEditorComponent.propTypes = {
     onUndo: PropTypes.func.isRequired,
     onUpdateImage: PropTypes.func.isRequired,
     onUpdateName: PropTypes.func.isRequired,
+    onToggleGridSnap: PropTypes.func.isRequired,
     onZoomIn: PropTypes.func.isRequired,
     onZoomOut: PropTypes.func.isRequired,
     onZoomReset: PropTypes.func.isRequired,
