@@ -49,6 +49,23 @@ npm run deploy
 
 This publishes the `playground/` folder via the `gh-pages` package.
 
+### Custom domain (`paint.sdisk.us`)
+
+This repo is configured to write a `CNAME` file during `npm run build:web` with:
+
+```txt
+paint.sdisk.us
+```
+
+To finish domain setup:
+
+1. In your DNS provider for `sdisk.us`, add:
+   - `CNAME` record for host `paint` pointing to `<your-github-username>.github.io`
+2. In GitHub repo settings:
+   - **Settings → Pages → Custom domain**: set to `paint.sdisk.us`
+   - Enable **Enforce HTTPS** after DNS is verified
+3. Trigger a deployment (push or rerun workflow). The published artifact includes the `CNAME` file automatically.
+
 ## License
 
 TurboWarp/scratch-paint is licensed under the GNU General Public License version 3.0. See LICENSE for more information.
