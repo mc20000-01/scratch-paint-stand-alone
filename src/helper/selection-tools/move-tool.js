@@ -3,6 +3,7 @@ import Modes, {BitmapModes} from '../../lib/modes';
 import {isGroup} from '../group';
 import {isCompoundPathItem, getRootItem} from '../item';
 import {checkPointsClose, snapDeltaToAngle} from '../math';
+import {maybeSnapPointToGrid} from '../grid-snapping';
 import {getActionBounds, CENTER} from '../view';
 import {
     clearSelection, cloneSelection, getSelectedLeafItems, getSelectedRootItems, setItemSelection
@@ -161,6 +162,8 @@ class MoveTool {
             } else {
                 item.position = item.data.origPos.add(dragVector);
             }
+
+            item.position = maybeSnapPointToGrid(item.position);
 
             if (bounds) {
                 bounds = bounds.unite(item.bounds);

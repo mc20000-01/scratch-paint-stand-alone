@@ -24,6 +24,12 @@ import {getSelectedLeafItems} from '../helper/selection';
 import {convertToBitmap, convertToVector} from '../helper/bitmap';
 import {resizeView, resetZoom, zoomOnSelection, OUTERMOST_ZOOM_LEVEL} from '../helper/view';
 import EyeDropperTool from '../helper/tools/eye-dropper';
+import {
+    cycleGridSnappingSize,
+    getGridSnappingEnabled,
+    getGridSnappingSize,
+    setGridSnappingEnabled
+} from '../helper/grid-snapping';
 
 import Modes, {BitmapModes, VectorModes} from '../lib/modes';
 import Formats, {isBitmap, isVector} from '../lib/format';
@@ -88,13 +94,17 @@ class PaintEditor extends React.Component {
             'stopEyeDroppingLoop',
             'handleSetSelectedItems',
             'handleChangeTheme',
+            'handleCycleGridSize',
+            'handleToggleGridSnap',
             'handleZoomIn',
             'handleZoomOut',
             'handleZoomReset'
         ]);
         this.state = {
             canvas: null,
-            colorInfo: null
+            colorInfo: null,
+            gridSize: getGridSnappingSize(),
+            gridSnappingEnabled: getGridSnappingEnabled()
         };
         this.props.setLayout(this.props.rtl ? 'rtl' : 'ltr');
         this.props.onCustomFontsChanged(this.props.customFonts);
@@ -228,6 +238,15 @@ class PaintEditor extends React.Component {
         const newTheme = this.getEffectiveTheme() === 'light' ? 'dark' : 'light';
         this.props.setReduxTheme(newTheme === this.props.theme ? 'default' : newTheme);
     }
+    handleToggleGridSnap () {
+        const gridSnappingEnabled = !this.state.gridSnappingEnabled;
+        setGridSnappingEnabled(gridSnappingEnabled);
+        this.setState({gridSnappingEnabled});
+    }
+    handleCycleGridSize () {
+        const gridSize = cycleGridSnappingSize();
+        this.setState({gridSize});
+    }
     handleZoomIn () {
         // Make the "next step" after the outermost zoom level be the default
         // zoom level (0.5)
@@ -333,6 +352,8 @@ class PaintEditor extends React.Component {
                 canvas={this.state.canvas}
                 colorInfo={this.state.colorInfo}
                 format={this.props.format}
+                gridSize={this.state.gridSize}
+                gridSnappingEnabled={this.state.gridSnappingEnabled}
                 image={this.props.image}
                 imageFormat={this.props.imageFormat}
                 imageId={this.props.imageId}
@@ -348,6 +369,7 @@ class PaintEditor extends React.Component {
                 width={this.props.width}
                 zoomLevelId={this.props.zoomLevelId}
                 onChangeTheme={this.handleChangeTheme}
+                onCycleGridSize={this.handleCycleGridSize}
                 onManageFonts={this.props.onManageFonts}
                 onRedo={this.props.onRedo}
                 onSwitchToBitmap={this.props.handleSwitchToBitmap}
@@ -355,6 +377,7 @@ class PaintEditor extends React.Component {
                 onUndo={this.props.onUndo}
                 onUpdateImage={this.props.onUpdateImage}
                 onUpdateName={this.props.onUpdateName}
+                onToggleGridSnap={this.handleToggleGridSnap}
                 onZoomIn={this.handleZoomIn}
                 onZoomOut={this.handleZoomOut}
                 onZoomReset={this.handleZoomReset}
