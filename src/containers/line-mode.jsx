@@ -14,6 +14,7 @@ import {changeStrokeWidth} from '../reducers/stroke-width';
 import {changeMode} from '../reducers/modes';
 import {clearSelectedItems} from '../reducers/selected-items';
 import {snapDeltaToAngle} from '../helper/math';
+import {maybeSnapPointToGrid} from '../helper/grid-snapping';
 
 import LineModeComponent from '../components/line-mode/line-mode.jsx';
 
@@ -129,8 +130,9 @@ class LineMode extends React.Component {
                 strokeWidth: this.props.colorState.strokeWidth
             });
 
-            this.path.add(event.point);
-            this.path.add(event.point); // Add second point, which is what will move when dragged
+            const startPoint = maybeSnapPointToGrid(event.point);
+            this.path.add(startPoint);
+            this.path.add(startPoint); // Add second point, which is what will move when dragged
         }
     }
     drawHitPoint (hitResult) {
@@ -166,6 +168,7 @@ class LineMode extends React.Component {
             const line = event.point.subtract(this.path.lastSegment.previous.point);
             endPoint = this.path.lastSegment.previous.point.add(snapDeltaToAngle(line, Math.PI / 4));
         }
+        endPoint = maybeSnapPointToGrid(endPoint);
 
         // Find an end point that endPoint is close to (to snap lines together)
         if (this.path &&
